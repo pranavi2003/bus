@@ -1,0 +1,75 @@
+BUS/TUS Agent | Open Clarifications
+Business rules • Jira fields • Reference data • End-to-end workflow
+Review guide: Please confirm or correct the current understanding under each question and provide the requested documents or contacts where applicable.
+PART A  |  RULES
+1. What is the exact rule for reuse, up-version or new BUS?
+When a similar BUS exists in Jira, the agent must choose one of three actions. The decks say “the need changes = up-version”; the current SAVIA prompt says “the description changes = new BUS.” Which is correct? Example: a deployed BUS exists and the new need adds barcode scanning.
+2. Which BUSs should the agent search for reuse?
+Should it search every Feature in JGFY or only the global template Features? This determines which BUSs may be offered for reuse.
+3. What makes a good BUS and good acceptance criteria?
+Please share the quality guideline the agent should use to validate its output before writing to Jira, including what must be sent back for revision.
+4. When is the agent allowed to create a TUS?
+The PMO workbook suggests three conditions: WRICEF Challenge approved; Epic affects the current release; and no TUS yet exists for that Epic in that release. Is this complete and current? If the Epic is completed, who reopens it?
+5. Which TUS types are currently in scope? Is Conversion included?
+The workbook includes Conversion, but the April sign-off excludes it. Our understanding: now = Configuration, Conversion, Interface, WREF, CONFIG-EXTEND; later = Fit-report, Fit-standard, Security, WRICEF-ACTIVATE. Please confirm.
+6. What is the linking rule between TUSs, BUSs and Epics?
+Our understanding from the minutes: one BUS may have many TUSs; one TUS may link to several BUSs only if they share one technical solution; each TUS has exactly one Epic. Is this still correct?
+7. May the agent create a new Epic in Jira or only propose one?
+When no Epic fits, can it create an Epic directly? If yes, should it also create the WRICEF Challenge sub-task?
+8. What counts as “already in Jira”?
+How should duplicate detection work: same release or any release; same L4 or not; BUSs, TUSs or both?
+9. Which Jira statuses mean waiting for approval and approved, and who sets them?
+The agent creates stories, then people approve in Jira. Which statuses should be used, and who moves them? Is it Business VSL for BUS and TPO for TUS?
+10. Is WRICEF_Epic_Field_Alignment the authoritative rule source?
+The rules were based on the copy reviewed on 7 December. Are there other governing documents? Who signs off changes, and how will workbook updates be communicated?
+PART B  |  FIELDS
+11. What sections are required in BUS and TUS?
+Please provide the exact templates expected by Jira and reviewers, including TUS first draft (v1) and final version (v2).
+12. Which TUS fields should the agent fill?
+From the 5 December session: include Scrum Team, Story Points, Applicable Context = GENAI, Epic Link, WRICEF Dispositioning Type, Approval Category and SAP Transport. Exclude Ownership Component, Dependencies, Sprint and Business Criticality. Please confirm the complete mandatory/optional list.
+13. Which fields belong to Business VSL versus TPO?
+Our understanding: VSL = release, markets/sites, Scrum Team, Supporting Pillar, Summary, User Requirement, linked BUS. TPO = Assignee, Epic Link, WRICEF Dispositioning Type, WRICEF Type, technical Description. Please confirm.
+14. Are the workbook’s allowed values final?
+Please confirm the complete enumerations for WRICEF Type, WRICEF Dispositioning Type and TUS Component (TUS-CONFIG, CONFIG-EXTEND, etc.). The agent will only select from these lists.
+15. What should the first-draft TUS summary say?
+The final pattern is “Build TUS:_RX.X”, which needs an Epic. Before the Epic is known, should v1 use business wording?
+16. Which Approval Category values apply to TUS?
+The workbook lists values for Epics only. Please specify those valid for TUS.
+17. Who provides Story Points?
+Can the agent use the Wall of Reference to propose estimates, or should the field remain empty until the Scrum Team estimates? If agent estimation is expected, can access be provided?
+18. What should be used for country and site after R4.1?
+The Actor list of applicable countries and sites exists only for R4.1. What is the source for later releases?
+19. Should “Assigned To” be set to the TPO or left blank?
+Please confirm the assignment rule.
+20. What belongs in SAP Transport?
+Please specify the expected content and when it becomes available.
+21. What are the Jira field names or IDs for Team Name, L4 and Actor Link?
+We need exact fields to search Jira correctly. If you do not maintain them, who does?
+22. Are all 11 agreed points from the 2 December minutes correct?
+The list is in our Understanding document. Please provide a confirmation or correction for each point.
+PART C  |  SAMPLES, ACCESS AND PEOPLE
+23. Can you share a real end-to-end reference case?
+Please provide source workshop files (BRD, transcript/notes, emails); TUS v1 and v2 with all fields; linked BUS examples for reuse, up-version and new creation; Epics; one blocked TUS; one Jira duplicate; one quality-approved story and one sent back with reason; and Jira keys for all examples.
+24. Can PMO provide test data with approved answers?
+Please share R4.1 mock TUS data and a set of requirements with the BUS/TUS outputs the PMO considers correct, so the agent is evaluated against an agreed reference.
+25. How should the agent access Jira?
+Should it use a service account or each user’s credentials? It must search JGFY Features and JGHJ stories/Epics and create BUSs/TUSs. Who grants read/write access?
+26. Who are the pilot users?
+Please nominate one or two Business VSLs and TPOs for initial testing.
+27. Who is the contact for questions?
+Please provide a named contact and a weekly clarification slot.
+PART D  |  FLOW (ONLY IF NOT COVERED IN PRESENTATION)
+28. Is the proposed processing order correct?
+Requirements → Jira check → TUS v1 → BUS assessment/reuse/up-version/new → Epic → TUS v2 → Jira creation → Jira approval. Earlier minutes suggested TUS drafting and BUS assessment in parallel; we now propose sequential steps.
+29. Where should the Jira duplicate check occur?
+Option A: immediately after requirements extraction, comparing requirements with Jira. Option B: after TUS v1, comparing the draft with existing TUSs. Which is preferred?
+30. What should happen when a story already exists in Jira?
+Should the agent skip it, link to the existing story or ask the user to decide?
+31. May the agent create BUSs and TUSs before approval?
+Previously VSL reviewed in the app and only approved stories went to Jira. The proposed flow creates all stories in Jira first, then approves them there. Is that acceptable?
+32. Does VSL approve BUS before TPO reviews TUS, and how is TPO notified?
+Please confirm approval order and handoff mechanism: Jira sub-task, Teams notification or review list.
+33. What happens when a story is not approved?
+Should it be rejected, manually edited or deleted in Jira? Should the agent run again to revise it?
+34. Is an exception report sufficient when a TUS cannot be created?
+If an eligibility rule is unmet, may the agent record the reason, skip that TUS and continue without waiting for a person?
